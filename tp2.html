@@ -1,0 +1,161 @@
+<!-- ============================================================ -->
+<!-- FILE 3: tp2.html                                              -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP2 — Les conditions | Révision C</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155;
+            --text: #e2e8f0; --text-dim: #94a3b8; --accent: #38bdf8;
+            --accent2: #a78bfa; --green: #4ade80; --orange: #fb923c;
+            --pink: #f472b6; --code-bg: #0d1117; --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 2rem 1rem; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back { display: inline-block; color: var(--accent); text-decoration: none; margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .back:hover { text-decoration: underline; }
+        header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
+        header h1 { font-size: 2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header p { color: var(--text-dim); margin-top: 0.3rem; }
+        .badge { display: inline-block; background: var(--surface-alt); color: var(--accent); padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-top: 0.6rem; border: 1px solid var(--accent); }
+        section { background: var(--surface); border-radius: 12px; padding: 1.8rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+        h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+        h3 { color: var(--accent2); font-size: 1rem; margin: 1.2rem 0 0.6rem; }
+        h3:first-of-type { margin-top: 0; }
+        p { margin-bottom: 0.7rem; }
+        .note { color: var(--text-dim); font-size: 0.9rem; }
+        code { font-family: 'Fira Code', 'Consolas', monospace; background: var(--surface-alt); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.88em; color: var(--pink); }
+        pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; overflow-x: auto; margin: 0.9rem 0; }
+        pre code { background: none; padding: 0; color: var(--green); font-size: 0.88rem; line-height: 1.6; }
+        .comment { color: #6b7280; font-style: italic; }
+        .keyword { color: #c084fc; }
+        .string { color: #fbbf24; }
+        .number { color: #fb923c; }
+        .func { color: #38bdf8; }
+        .type { color: #f472b6; }
+        table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; background: var(--code-bg); border-radius: 8px; overflow: hidden; }
+        th { background: var(--surface-alt); color: var(--accent); padding: 0.6rem 0.9rem; text-align: left; font-size: 0.85rem; font-weight: 600; border-bottom: 2px solid var(--border); }
+        td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        tr:last-child td { border-bottom: none; }
+        ul, ol { margin: 0.7rem 0 0.7rem 1.4rem; }
+        li { margin-bottom: 0.35rem; }
+        .warning { background: rgba(251, 146, 60, 0.1); border-left: 4px solid var(--orange); padding: 0.9rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+        .warning strong { color: var(--orange); }
+        .info { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+        .info strong { color: var(--accent); }
+        footer { text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="index.html">← Retour à l'index</a>
+        <header>
+            <h1>TP2 — Les conditions</h1>
+            <p>if/else, switch, max/min, équations, calculatrice, électricité.</p>
+            <span class="badge">TP2</span>
+        </header>
+
+        <section>
+            <h2>Ex1 : max et min</h2>
+            <pre><code>max = a;
+<span class="keyword">if</span> (b &gt; max) max = b;
+<span class="keyword">if</span> (c &gt; max) max = c;
+
+min = a;
+<span class="keyword">if</span> (b &lt; min) min = b;
+<span class="keyword">if</span> (c &lt; min) min = c;</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex2 : ax + b = 0</h2>
+            <pre><code><span class="keyword">if</span> (a != <span class="number">0</span>)
+    <span class="func">printf</span>(<span class="string">"x = %f"</span>, -b / a);
+<span class="keyword">else if</span> (b == <span class="number">0</span>)
+    <span class="func">printf</span>(<span class="string">"une infinite de solutions"</span>);
+<span class="keyword">else</span>
+    <span class="func">printf</span>(<span class="string">"pas de solution"</span>);</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex3 : ax² + bx + c = 0</h2>
+            <p class="note">Si <code>a == 0</code>, retomber sur l'Ex2.</p>
+            <pre><code>d = b*b - <span class="number">4</span>*a*c;
+<span class="keyword">if</span> (d &gt; <span class="number">0</span>) {
+    x1 = (-b - <span class="func">sqrt</span>(d)) / (<span class="number">2</span>*a);
+    x2 = (-b + <span class="func">sqrt</span>(d)) / (<span class="number">2</span>*a);
+    <span class="func">printf</span>(<span class="string">"%f %f"</span>, x1, x2);
+}
+<span class="keyword">else if</span> (d == <span class="number">0</span>)
+    <span class="func">printf</span>(<span class="string">"%f"</span>, -b / (<span class="number">2</span>*a));
+<span class="keyword">else</span>
+    <span class="func">printf</span>(<span class="string">"pas de solution reelle"</span>);</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex4 : Deviner le nombre (stdlib.h)</h2>
+            <pre><code>secret = <span class="func">rand</span>() % <span class="number">11</span>;    <span class="comment">/* nombre entre 0 et 10 */</span>
+essais = <span class="number">0</span>;
+<span class="keyword">do</span> {
+    <span class="func">scanf</span>(<span class="string">"%d"</span>, &amp;x);
+    essais++;
+} <span class="keyword">while</span> (x != secret);
+<span class="func">printf</span>(<span class="string">"%d essais"</span>, essais);</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex5 : Photocopies (prix en millimes)</h2>
+            <pre><code><span class="type">int</span> p1 = <span class="number">50</span>, p2 = <span class="number">30</span>, p3 = <span class="number">20</span>;
+<span class="keyword">if</span> (n &lt;= <span class="number">10</span>)
+    prix = n * p1;
+<span class="keyword">else if</span> (n &lt;= <span class="number">30</span>)
+    prix = <span class="number">10</span>*p1 + (n-<span class="number">10</span>)*p2;
+<span class="keyword">else</span>
+    prix = <span class="number">10</span>*p1 + <span class="number">20</span>*p2 + (n-<span class="number">30</span>)*p3;</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex6 : Électricité</h2>
+            <pre><code>c = nouvel - ancien;
+<span class="keyword">if</span> (c &lt;= <span class="number">100</span>)
+    ht = c * <span class="number">0.100</span>;
+<span class="keyword">else if</span> (c &lt;= <span class="number">250</span>)
+    ht = <span class="number">100</span>*<span class="number">0.100</span> + (c-<span class="number">100</span>)*<span class="number">0.175</span>;
+<span class="keyword">else</span>
+    ht = <span class="number">100</span>*<span class="number">0.100</span> + <span class="number">150</span>*<span class="number">0.175</span> + (c-<span class="number">250</span>)*<span class="number">0.225</span>;
+ht = ht + <span class="number">2.5</span>;
+ttc = ht * (<span class="number">1</span> + <span class="number">0.08</span>);</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex7 : Calculatrice</h2>
+            <pre><code><span class="func">scanf</span>(<span class="string">"%f %f %c"</span>, &amp;a, &amp;b, &amp;op);
+<span class="keyword">switch</span> (op) {
+    <span class="keyword">case</span> <span class="string">'+'</span>: <span class="func">printf</span>(<span class="string">"%f"</span>, a+b); <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="string">'-'</span>: <span class="func">printf</span>(<span class="string">"%f"</span>, a-b); <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="string">'*'</span>: <span class="func">printf</span>(<span class="string">"%f"</span>, a*b); <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="string">'/'</span>: <span class="keyword">if</span> (b != <span class="number">0</span>) <span class="func">printf</span>(<span class="string">"%f"</span>, a/b); <span class="keyword">break</span>;
+    <span class="keyword">default</span>: <span class="func">printf</span>(<span class="string">"erreur"</span>);
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Ex8 : if imbriqués</h2>
+            <table>
+                <tr><th>Condition</th><th>Affichage</th><th>Valeurs de test</th></tr>
+                <tr><td>A &gt; B et A &gt; 10</td><td>premier choix</td><td>A=20, B=5</td></tr>
+                <tr><td>A &gt; B, A &lt;= 10, B &lt; 10</td><td>deuxième choix</td><td>A=8, B=5</td></tr>
+                <tr><td>A &gt; B, A &lt;= 10, B &gt;= 10</td><td>impossible</td><td>aucune</td></tr>
+                <tr><td>A &lt;= B</td><td>aucun affichage</td><td>A=3, B=7</td></tr>
+            </table>
+            <p class="note">Seuls les deux premiers messages peuvent apparaître.</p>
+        </section>
+
+        <footer>← <a href="tp1.html" style="color: var(--accent);">TP1</a> · <a href="index.html" style="color: var(--accent);">Index</a> · <a href="tp3.html" style="color: var(--accent);">TP3 →</a> · By <a href="https://github.com/firassouissi-afk" target="_blank" rel="noopener noreferrer">Souissi Technologies Development Group</a></footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!-- ============================================================ -->
+<!-- FILE 8: tp7-matrices.html                                     -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP7 (II) — Matrices | Révision C</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155;
+            --text: #e2e8f0; --text-dim: #94a3b8; --accent: #38bdf8;
+            --accent2: #a78bfa; --green: #4ade80; --orange: #fb923c;
+            --pink: #f472b6; --code-bg: #0d1117; --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 2rem 1rem; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back { display: inline-block; color: var(--accent); text-decoration: none; margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .back:hover { text-decoration: underline; }
+        header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
+        header h1 { font-size: 2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header p { color: var(--text-dim); margin-top: 0.3rem; }
+        .badge { display: inline-block; background: var(--surface-alt); color: var(--accent); padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-top: 0.6rem; border: 1px solid var(--accent); }
+        section { background: var(--surface); border-radius: 12px; padding: 1.8rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+        h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+        h3 { color: var(--accent2); font-size: 1rem; margin: 1.2rem 0 0.6rem; }
+        h3:first-of-type { margin-top: 0; }
+        p { margin-bottom: 0.7rem; }
+        .note { color: var(--text-dim); font-size: 0.9rem; }
+        code { font-family: 'Fira Code', 'Consolas', monospace; background: var(--surface-alt); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.88em; color: var(--pink); }
+        pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; overflow-x: auto; margin: 0.9rem 0; }
+        pre code { background: none; padding: 0; color: var(--green); font-size: 0.88rem; line-height: 1.6; }
+        .comment { color: #6b7280; font-style: italic; }
+        .keyword { color: #c084fc; }
+        .string { color: #fbbf24; }
+        .number { color: #fb923c; }
+        .func { color: #38bdf8; }
+        .type { color: #f472b6; }
+        table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; background: var(--code-bg); border-radius: 8px; overflow: hidden; }
+        th { background: var(--surface-alt); color: var(--accent); padding: 0.6rem 0.9rem; text-align: left; font-size: 0.85rem; font-weight: 600; border-bottom: 2px solid var(--border); }
+        td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        tr:last-child td { border-bottom: none; }
+        ul, ol { margin: 0.7rem 0 0.7rem 1.4rem; }
+        li { margin-bottom: 0.35rem; }
+        .warning { background: rgba(251, 146, 60, 0.1); border-left: 4px solid var(--orange); padding: 0.9rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+        .warning strong { color: var(--orange); }
+        .info { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem; border-radius: 6px; margin: 1rem 0; }
+        .info strong { color: var(--accent); }
+        footer { text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="index.html">← Retour à l'index</a>
+        <header>
+            <h1>TP7 (II) — Matrices</h1>
+            <p>Lire/écrire, rotation 90°, produit matriciel, points-cols.</p>
+            <span class="badge">TP7 (II)</span>
+        </header>
+
+        <section>
+            <h2>Lire une matrice</h2>
+            <pre><code><span class="type">void</span> <span class="func">lire_matrice</span>(<span class="type">int</span> n, <span class="type">int</span> m, <span class="type">int</span> M[n][m])
+{
+    <span class="type">int</span> i, j;
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++)
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; m; j++)
+            <span class="func">scanf</span>(<span class="string">"%d"</span>, &amp;M[i][j]);
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Écrire une matrice</h2>
+            <pre><code><span class="type">void</span> <span class="func">ecrire_matrice</span>(<span class="type">int</span> n, <span class="type">int</span> m, <span class="type">int</span> M[n][m])
+{
+    <span class="type">int</span> i, j;
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++) {
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; m; j++)
+            <span class="func">printf</span>(<span class="string">"%d "</span>, M[i][j]);
+        <span class="func">printf</span>(<span class="string">"\n"</span>);
+    }
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Rotation de 90° à droite</h2>
+            <pre><code><span class="type">void</span> <span class="func">rotation</span>(<span class="type">int</span> n, <span class="type">int</span> M[n][n])
+{
+    <span class="type">int</span> i, j, R[n][n];
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++)
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; n; j++)
+            R[j][n-<span class="number">1</span>-i] = M[i][j];
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++)
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; n; j++)
+            M[i][j] = R[i][j];
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Produit de deux matrices</h2>
+            <pre><code><span class="type">int</span> <span class="func">produit</span>(<span class="type">int</span> n, <span class="type">int</span> m, <span class="type">int</span> p, <span class="type">int</span> q,
+            <span class="type">int</span> A[n][m], <span class="type">int</span> B[p][q], <span class="type">int</span> C[n][q])
+{
+    <span class="type">int</span> i, j, k;
+    <span class="keyword">if</span> (m != p) <span class="keyword">return</span> <span class="number">0</span>;
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++)
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; q; j++) {
+            C[i][j] = <span class="number">0</span>;
+            <span class="keyword">for</span> (k = <span class="number">0</span>; k &lt; m; k++)
+                C[i][j] += A[i][k] * B[k][j];
+        }
+    <span class="keyword">return</span> <span class="number">1</span>;
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Points-cols (max de sa ligne ET min de sa colonne)</h2>
+            <pre><code><span class="type">void</span> <span class="func">points_cols</span>(<span class="type">int</span> n, <span class="type">int</span> m, <span class="type">int</span> M[n][m])
+{
+    <span class="type">int</span> i, j, k, ok;
+    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; n; i++)
+        <span class="keyword">for</span> (j = <span class="number">0</span>; j &lt; m; j++) {
+            ok = <span class="number">1</span>;
+            <span class="keyword">for</span> (k = <span class="number">0</span>; k &lt; m; k++)
+                <span class="keyword">if</span> (M[i][k] &gt; M[i][j]) ok = <span class="number">0</span>;
+            <span class="keyword">for</span> (k = <span class="number">0</span>; k &lt; n; k++)
+                <span class="keyword">if</span> (M[k][j] &lt; M[i][j]) ok = <span class="number">0</span>;
+            <span class="keyword">if</span> (ok) <span class="func">printf</span>(<span class="string">"point-col %d : (%d,%d)\n"</span>, M[i][j], i, j);
+        }
+}</code></pre>
+        </section>
+
+        <footer>← <a href="tp7-vecteurs.html" style="color: var(--accent);">TP7 (I)</a> · <a href="index.html" style="color: var(--accent);">Index</a> · <a href="s13-idees.html" style="color: var(--accent);">8 idées clés →</a> · By <a href="https://github.com/firassouissi-afk" target="_blank" rel="noopener noreferrer">Souissi Technologies Development Group</a></footer>
+    </div>
+</body>
+</html>

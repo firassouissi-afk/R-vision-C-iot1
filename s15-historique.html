@@ -1,0 +1,98 @@
+<!-- ============================================================ -->
+<!-- FILE 11: s15-historique.html                                  -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique du C | Révision C</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155;
+            --text: #e2e8f0; --text-dim: #94a3b8; --accent: #38bdf8;
+            --accent2: #a78bfa; --green: #4ade80; --orange: #fb923c;
+            --pink: #f472b6; --code-bg: #0d1117; --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 2rem 1rem; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .back { display: inline-block; color: var(--accent); text-decoration: none; margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .back:hover { text-decoration: underline; }
+        header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
+        header h1 { font-size: 2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header p { color: var(--text-dim); margin-top: 0.3rem; }
+        section { background: var(--surface); border-radius: 12px; padding: 1.8rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+        h2 { color: var(--accent); font-size: 1.3rem; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+        .timeline { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+        .tl-item {
+            display: flex; gap: 1.2rem; align-items: flex-start;
+            background: var(--code-bg); border-radius: 8px; padding: 1rem 1.2rem;
+            border-left: 4px solid var(--accent);
+        }
+        .tl-item .year {
+            color: var(--accent); font-weight: 800; font-size: 1.2rem;
+            min-width: 60px;
+        }
+        .tl-item .name { color: var(--text); font-weight: 700; font-size: 1.05rem; }
+        .tl-item .desc { color: var(--text-dim); font-size: 0.88rem; margin-top: 0.2rem; }
+        footer { text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="index.html">← Retour à l'index</a>
+        <header>
+            <h1>📜 Historique du langage C</h1>
+            <p>ALGOL → BCPL → B → C, Ritchie & Kernighan.</p>
+        </header>
+
+        <section>
+            <h2>Les origines</h2>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="year">1960</div>
+                    <div>
+                        <div class="name">ALGOL</div>
+                        <div class="desc">Le langage de base ou père des langages de programmation. Largement utilisé en Europe. A introduit la programmation structurée.</div>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="year">1967</div>
+                    <div>
+                        <div class="name">BCPL</div>
+                        <div class="desc">Basic Combined Programming Language. Conçu par Martin Richards pour l'écriture de logiciels système.</div>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="year">1970</div>
+                    <div>
+                        <div class="name">B</div>
+                        <div class="desc">Introduit par Ken Thompson. Contenait de nombreuses fonctionnalités de BCPL. Langage de programmation système.</div>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="year">1972</div>
+                    <div>
+                        <div class="name">C</div>
+                        <div class="desc">Créé par <strong>Dennis Ritchie</strong> et <strong>Brian Kernighan</strong> aux laboratoires Bell, à partir d'ALGOL et d'autres langages. Intègre de nombreux concepts supplémentaires. Première définition dans leur livre « The C Programming Language ». 2ᵉ édition : modifications ANSI.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>À retenir pour l'examen</h2>
+            <ul style="margin-left:1.4rem;">
+                <li><strong>Dennis Ritchie</strong> (1941–2011) — créateur du C</li>
+                <li><strong>Brian Kernighan</strong> — co-auteur du livre de référence</li>
+                <li><strong>Ken Thompson</strong> — créateur du langage B</li>
+                <li><strong>Martin Richards</strong> — créateur du BCPL</li>
+                <li>Les laboratoires <strong>Bell</strong> — lieu de création du C</li>
+            </ul>
+        </section>
+
+        <footer>← <a href="s14-checklist.html" style="color: var(--accent);">Checklist</a> · <a href="index.html" style="color: var(--accent);">Index</a> · By <a href="https://github.com/firassouissi-afk" target="_blank" rel="noopener noreferrer">Souissi Technologies Development Group</a></footer>
+    </div>
+</body>
+</html>

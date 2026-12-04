@@ -1,0 +1,202 @@
+<!-- ============================================================ -->
+<!-- FILE 1: index.html                                            -->
+<!-- ============================================================ -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révision C</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --surface-alt: #334155;
+            --text: #e2e8f0; --text-dim: #94a3b8; --accent: #38bdf8;
+            --accent2: #a78bfa; --green: #4ade80; --orange: #fb923c;
+            --pink: #f472b6; --code-bg: #0d1117; --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg); color: var(--text);
+            line-height: 1.7; padding: 2rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--border); }
+        header h1 {
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 0.5rem;
+        }
+        header p { color: var(--text-dim); }
+        .badge {
+            display: inline-block; background: var(--surface-alt); color: var(--accent);
+            padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.8rem;
+            font-weight: 600; margin-top: 0.8rem; border: 1px solid var(--accent);
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s;
+            text-decoration: none; color: var(--text); display: block;
+        }
+        .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+        .card .tp-num {
+            display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: var(--bg); padding: 0.2rem 0.7rem; border-radius: 6px;
+            font-size: 0.8rem; font-weight: 700; margin-bottom: 0.7rem;
+        }
+        .card h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .card p { color: var(--text-dim); font-size: 0.88rem; }
+        .card .topics { margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-dim); }
+        .card .topics span {
+            display: inline-block; background: var(--surface-alt); padding: 0.1rem 0.5rem;
+            border-radius: 4px; margin: 0.15rem 0.15rem 0 0; font-size: 0.75rem;
+        }
+        .section-title {
+            font-size: 1.2rem; color: var(--accent2); margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+        }
+        .quick-links {
+            background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+            padding: 1rem 1.2rem; margin-bottom: 2rem;
+        }
+        .quick-links a { color: var(--accent); text-decoration: none; margin-right: 1rem; font-size: 0.9rem; }
+        .quick-links a:hover { text-decoration: underline; }
+        footer { text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Révision C</h1>
+        </header>
+
+        <div class="quick-links">
+            <strong>⚡ Accès rapide :</strong>
+            <a href="tp1.html">TP1</a>
+            <a href="tp2.html">TP2</a>
+            <a href="tp3.html">TP3</a>
+            <a href="tp5.html">TP5</a>
+            <a href="tp6.html">TP6</a>
+            <a href="tp7-vecteurs.html">TP7 (I)</a>
+            <a href="tp7-matrices.html">TP7 (II)</a>
+        </div>
+
+        <h2 class="section-title">📚 Les TP</h2>
+        <div class="grid">
+            <a class="card" href="tp1.html">
+                <span class="tp-num">TP1</span>
+                <h3>Les bases</h3>
+                <p>Squelette, printf/scanf, opérations, math.h, permutation, ASCII.</p>
+                <div class="topics">
+                    <span>printf/scanf</span><span>math.h</span><span>permutation</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp2.html">
+                <span class="tp-num">TP2</span>
+                <h3>Les conditions</h3>
+                <p>if/else, switch, max/min, équations, calculatrice, électricité.</p>
+                <div class="topics">
+                    <span>if/else</span><span>switch</span><span>ternaire</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp3.html">
+                <span class="tp-num">TP3</span>
+                <h3>Les boucles</h3>
+                <p>for, while, do-while, factorielle, premier, Fibonacci, triangles.</p>
+                <div class="topics">
+                    <span>for</span><span>while</span><span>do-while</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp5.html">
+                <span class="tp-num">TP5</span>
+                <h3>Fonctions sur les chaînes</h3>
+                <p>Longueur, copie, comparaison, inversion, palindrome (sans pointeurs).</p>
+                <div class="topics">
+                    <span>strlen</span><span>copie</span><span>palindrome</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp6.html">
+                <span class="tp-num">TP6</span>
+                <h3>Tableaux et tri</h3>
+                <p>Minimum, permutation, tri sélection, fusion, suppression, doublons.</p>
+                <div class="topics">
+                    <span>tri sélection</span><span>fusion</span><span>suppression</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp7-vecteurs.html">
+                <span class="tp-num">TP7 (I)</span>
+                <h3>Vecteurs et tris</h3>
+                <p>Insertion, moyenne, occurrences, tri bulles, tri sélection max.</p>
+                <div class="topics">
+                    <span>insertion</span><span>tri bulles</span><span>occurrences</span>
+                </div>
+            </a>
+
+            <a class="card" href="tp7-matrices.html">
+                <span class="tp-num">TP7 (II)</span>
+                <h3>Matrices</h3>
+                <p>Lire/écrire, rotation 90°, produit matriciel, points-cols.</p>
+                <div class="topics">
+                    <span>rotation</span><span>produit</span><span>points-cols</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">🧠 Sections de révision</h2>
+        <div class="grid">
+            <a class="card" href="s1-bases.html">
+                <span class="tp-num">S1</span>
+                <h3>Squelette de base</h3>
+                <p>Formats, opérateurs, priorité, math.h.</p>
+            </a>
+            <a class="card" href="s2-conditions.html">
+                <span class="tp-num">S2</span>
+                <h3>Conditions</h3>
+                <p>if/else, switch, pièges.</p>
+            </a>
+            <a class="card" href="s3-boucles.html">
+                <span class="tp-num">S3</span>
+                <h3>Boucles</h3>
+                <p>for, while, do-while, modèles clés.</p>
+            </a>
+            <a class="card" href="s4-fonctions.html">
+                <span class="tp-num">S4</span>
+                <h3>Fonctions</h3>
+                <p>Déclaration, appel, passage par valeur.</p>
+            </a>
+            <a class="card" href="s5-tableaux.html">
+                <span class="tp-num">S5</span>
+                <h3>Tableaux & chaînes</h3>
+                <p>Tableaux, matrices, string.h.</p>
+            </a>
+            <a class="card" href="s13-idees.html">
+                <span class="tp-num">S13</span>
+                <h3>8 idées clés</h3>
+                <p>Permutation, somme, produit, max, diviseur...</p>
+            </a>
+            <a class="card" href="s14-checklist.html">
+                <span class="tp-num">S14</span>
+                <h3>Checklist & stratégie</h3>
+                <p>Avant de rendre la copie, stratégie d'examen.</p>
+            </a>
+            <a class="card" href="s15-historique.html">
+                <span class="tp-num">S15</span>
+                <h3>Historique du C</h3>
+                <p>ALGOL → BCPL → B → C, Ritchie & Kernighan.</p>
+            </a>
+        </div>
+
+        <footer>
+            🍀 Bonne chance pour l'examen ! Révise d'abord TP2, TP3, TP6 et les 8 idées clés.
+            <br>By <a href="https://github.com/firassouissi-afk" target="_blank" rel="noopener noreferrer">Souissi Technologies Development Group</a>
+        </footer>
+    </div>
+</body>
+</html>
